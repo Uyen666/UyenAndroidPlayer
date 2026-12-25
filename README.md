@@ -1,6 +1,55 @@
-# UyenLauncher (v1.0.1 正式版)
+<h1 align="center">UyenLauncher (UyenAndroidPlayer)</h1>
 
-UyenLauncher 是專為 Android 打造的掌機風格遊戲啟動器（以 Kotlin、Jetpack Compose 建置，最佳化適配橫向掌機模式）。它提供 PS5/SteamOS 風格的 Hero Banner 巨幅海報牆、商業級 Galgame 遊戲目錄識別、已安裝 App 聚合庫、真實記憶體清理引擎、系統控制抽屜與全局懸浮導航條。
+<p align="center">
+  <strong>PS5 &amp; SteamOS-Inspired Android Handheld Game Launcher Built with Kotlin &amp; Jetpack Compose</strong><br />
+  專為 Android 橫向掌機模式打造的次時代遊戲啟動器 — 巨幅海報牆、Galgame 智慧識別與實時效能 HUD
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-v1.0.1-2ea043.svg?style=flat-square" alt="Version v1.0.1" />
+  <img src="https://img.shields.io/badge/Language-Kotlin-7F52FF.svg?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin" />
+  <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4.svg?style=flat-square&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
+  <img src="https://img.shields.io/badge/Android-SDK%2035%20%7C%20JDK%2021-3DDC84.svg?style=flat-square&logo=android&logoColor=white" alt="Android SDK 35" />
+</p>
+
+<p align="center">
+  <a href="#-english">English</a> · <a href="#-繁體中文">繁體中文</a> · <a href="#建置與測試">Build &amp; Test</a>
+</p>
+
+<p align="center">
+  <img src="screen.png" alt="UyenLauncher PS5/SteamOS-inspired Android handheld UI preview" width="760" />
+</p>
+
+---
+
+## 🇺🇸 English
+
+### Overview
+
+**UyenLauncher** (`UyenAndroidPlayer`) is an Android handheld-first game launcher built with **Kotlin** and **Jetpack Compose**, tailored for landscape gaming devices and controllers.
+
+- **PS5 Full-Screen Key Art & Dual-Axis Scrim**: Full-bleed `ContentScale.Crop` hero backdrops with horizontal/vertical gradient scrims, brand-colored ambient glow for square app icons, and publisher metadata cleanup.
+- **Commercial-Grade Galgame / Visual Novel Detection**: Treats each game subdirectory as a single library entry via Android SAF, automatically detecting Kirikiri 2/Z (`.xp3`, `startup.tjs`), Ren'Py (`.rpa`), TyranoBuilder (`index.html`), and RPG Maker / Wolf RPG (`data.wolf`, `Game.exe`) along with local cover posters (`cover.jpg/png`, `folder.jpg`, `poster.webp`) and compatible runtime engines (Tyranor, Kirikiroid2, JoiPlay).
+- **SteamOS-Style Full-Screen Library & Live App Sync**: Dual-channel `LauncherApps.Callback` + `BroadcastReceiver` monitoring with debouncing, Android 14 / HyperOS BAL-safe app launching (`LauncherApps.startMainActivity`), and LockTask dynamic whitelisting.
+- **System Console Drawer & Real RAM Cleaner**: Unified `QuickSettingsDrawer` + cross-app edge overlay (`GlobalConsoleEdgeService`), genuine `ActivityManager.MemoryInfo` delta RAM reclamation, touch-through top FPS/temperature/RAM HUD, and a built-in 90Hz 8-bit space arcade minigame.
+
+### Build & Test
+
+Requires **JDK 21** and **Android SDK 35**.
+
+```powershell
+# Build Debug APK
+.\gradlew.bat assembleDebug
+
+# Run full unit test suite (38 tests)
+.\gradlew.bat testDebugUnitTest
+```
+
+---
+
+## 🇹🇼 繁體中文
+
+**UyenLauncher**（倉庫名稱 `UyenAndroidPlayer`）是專為 Android 打造的掌機風格遊戲啟動器，以 Kotlin 與 Jetpack Compose 建置並針對橫向掌機模式最佳化，整合 PS5 / SteamOS 風格 Hero Banner 海報牆、Galgame 目錄識別、已安裝 App 聚合庫、真實記憶體清理引擎、系統控制抽屜與全局懸浮導航條。
 
 ## 核心功能
 
